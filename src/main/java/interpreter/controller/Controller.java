@@ -87,4 +87,6 @@ public class Controller {
         IHeap heap = prgList.getFirst().getHeap(); // shared by all threads
         heap.setContent(safeGarbageCollector(roots, heap.getContent()));
     }
+
+    // still need to write to the terminal
 }
