@@ -1,120 +1,6 @@
-ExeStack:
-(int a ;(new(a, 2); print(a) ) ) 
-SymTable:
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-int a 
-(new(a, 2); print(a) ) 
-SymTable:
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-int a 
-(new(a, 2); print(a) ) 
-SymTable:
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-(new(a, 2); print(a) ) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-(new(a, 2); print(a) ) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-new(a, 2)
- print(a) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-new(a, 2)
- print(a) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-(int a ;(new(a, 2); print(a) ) ) 
-SymTable:
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-int a 
-(new(a, 2); print(a) ) 
-SymTable:
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-int a 
-(new(a, 2); print(a) ) 
-SymTable:
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-(new(a, 2); print(a) ) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-(new(a, 2); print(a) ) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-new(a, 2)
- print(a) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
-ExeStack:
-new(a, 2)
- print(a) 
-SymTable:
-a --> 0
-Out:
-FileTable:
-Heap:
-
 ProgramState Id: 11
 ExeStack:
-(int a ;(new(a, 2); print(a) ) ) 
+(int v ;(Ref(int) a ;(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) ) ) 
 SymTable:
 Out:
 FileTable:
@@ -122,8 +8,8 @@ Heap:
 
 ProgramState Id: 11
 ExeStack:
-int a 
-(new(a, 2); print(a) ) 
+int v 
+(Ref(int) a ;(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) ) 
 SymTable:
 Out:
 FileTable:
@@ -131,8 +17,8 @@ Heap:
 
 ProgramState Id: 11
 ExeStack:
-int a 
-(new(a, 2); print(a) ) 
+int v 
+(Ref(int) a ;(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) ) 
 SymTable:
 Out:
 FileTable:
@@ -140,39 +26,445 @@ Heap:
 
 ProgramState Id: 11
 ExeStack:
-(new(a, 2); print(a) ) 
+(Ref(int) a ;(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) ) 
 SymTable:
-a --> 0
+v --> 0
 Out:
 FileTable:
 Heap:
 
 ProgramState Id: 11
 ExeStack:
-(new(a, 2); print(a) ) 
+(Ref(int) a ;(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) ) 
 SymTable:
-a --> 0
+v --> 0
 Out:
 FileTable:
 Heap:
 
 ProgramState Id: 11
 ExeStack:
-new(a, 2)
- print(a) 
+Ref(int) a 
+(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) 
 SymTable:
-a --> 0
+v --> 0
 Out:
 FileTable:
 Heap:
 
 ProgramState Id: 11
 ExeStack:
-new(a, 2)
- print(a) 
+Ref(int) a 
+(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) 
 SymTable:
-a --> 0
+v --> 0
 Out:
 FileTable:
 Heap:
+
+ProgramState Id: 11
+ExeStack:
+(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+(v = 10 ;(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+v = 10 
+(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+v = 10 
+(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+(new(a, 22);(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+new(a, 22)
+(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+new(a, 22)
+(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (0 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 11
+ExeStack:
+(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+(fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) );( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) )
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+fork((wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) )
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 12
+ExeStack:
+(wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 12
+ExeStack:
+(wh(a,30);(v = 32 ;( print(v) ; print(rH(a)) ) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+ print(v) 
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 12
+ExeStack:
+wh(a,30)
+(v = 32 ;( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+ print(v) 
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 12
+ExeStack:
+wh(a,30)
+(v = 32 ;( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+FileTable:
+Heap:
+1 --> 22
+
+ProgramState Id: 11
+ExeStack:
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+(v = 32 ;( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 11
+ExeStack:
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+(v = 32 ;( print(v) ; print(rH(a)) ) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 11
+ExeStack:
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+v = 32 
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+v = 32 
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 10
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+( print(v) ; print(rH(a)) ) 
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+ print(v) 
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+ print(v) 
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+32
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+ print(rH(a)) 
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+32
+FileTable:
+Heap:
+1 --> 30
+
+ProgramState Id: 12
+ExeStack:
+SymTable:
+a --> (1 , int)
+v --> 32
+Out:
+10
+30
+32
+30
+FileTable:
+Heap:
+1 --> 30
 

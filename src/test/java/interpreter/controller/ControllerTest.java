@@ -61,7 +61,7 @@ class ControllerTest {
 
 
     @Test
-    void allStepOnCompStmtWillExecuteEverythingOnTheStack() throws MyException {
+    void allStepOnCompStmtWillExecuteEverythingOnTheStack() throws MyException, InterruptedException {
         IStmt decl = new VarDeclStmt("v", new IntType());
         IStmt print = new PrintStmt(new VarExp("v"));
         IStmt comp = new CompStmt(decl, print);
@@ -72,7 +72,7 @@ class ControllerTest {
         assertTrue(state.getExeStack().isEmpty());
     }
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws MyException, InterruptedException {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep(); // display off
