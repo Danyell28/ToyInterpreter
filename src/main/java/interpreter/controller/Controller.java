@@ -54,7 +54,10 @@ public class Controller {
             }
         }
         prgList.addAll(newPrgList); // the new threads
-        for (PrgState prg : prgList) repo.logPrgStateExec(prg); // after the step
+        for (PrgState prg : prgList) {
+            repo.logPrgStateExec(prg);// after the step
+            display(prg);
+        }
         repo.setPrgList(prgList);
     }
 
@@ -66,10 +69,15 @@ public class Controller {
         return currentStmt.execute(state);
     }
 
+    private void display(List<PrgState> prgs) {
+        prgs.forEach(this::display);
+    }
+
     public void allStep() throws MyException, InterruptedException {
         executor = Executors.newFixedThreadPool(2);
         try {
             List<PrgState> prgList = removeCompletedPrg(repo.getPrgList());
+            display(prgList);
             while (!prgList.isEmpty()) {
                 collectGarbage(prgList); // section 2.7
                 oneStepForAllPrg(prgList);
