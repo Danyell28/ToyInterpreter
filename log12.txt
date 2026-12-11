@@ -1,0 +1,297 @@
+ProgramState Id: 12
+ExeStack:
+(int a ;(int b ;(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) ) ) 
+SymTable:
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+int a 
+(int b ;(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) ) 
+SymTable:
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+int a 
+(int b ;(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) ) 
+SymTable:
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(int b ;(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) ) 
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(int b ;(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) ) 
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+int b 
+(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) 
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+int b 
+(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) 
+SymTable:
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) 
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(a = 1 ;(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) ) 
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+a = 1 
+(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) 
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+a = 1 
+(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) 
+SymTable:
+b --> 0
+a --> 0
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) 
+SymTable:
+b --> 0
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(b = 1 ;(fork((b = 2 ; print(b) ) ); print(a) ) ) 
+SymTable:
+b --> 0
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+b = 1 
+(fork((b = 2 ; print(b) ) ); print(a) ) 
+SymTable:
+b --> 0
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+b = 1 
+(fork((b = 2 ; print(b) ) ); print(a) ) 
+SymTable:
+b --> 0
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(fork((b = 2 ; print(b) ) ); print(a) ) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+(fork((b = 2 ; print(b) ) ); print(a) ) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+fork((b = 2 ; print(b) ) )
+ print(a) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+fork((b = 2 ; print(b) ) )
+ print(a) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+ print(a) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+(b = 2 ; print(b) ) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+ print(a) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+(b = 2 ; print(b) ) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+FileTable:
+Heap:
+
+ProgramState Id: 12
+ExeStack:
+SymTable:
+b --> 1
+a --> 1
+Out:
+1
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+b = 2 
+ print(b) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+1
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+b = 2 
+ print(b) 
+SymTable:
+b --> 1
+a --> 1
+Out:
+1
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+ print(b) 
+SymTable:
+b --> 2
+a --> 1
+Out:
+1
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+ print(b) 
+SymTable:
+b --> 2
+a --> 1
+Out:
+1
+FileTable:
+Heap:
+
+ProgramState Id: 14
+ExeStack:
+SymTable:
+b --> 2
+a --> 1
+Out:
+1
+2
+FileTable:
+Heap:
+

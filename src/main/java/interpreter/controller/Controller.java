@@ -96,5 +96,5 @@ public class Controller {
         heap.setContent(safeGarbageCollector(roots, heap.getContent()));
     }
 
-    // still need to write to the terminal
+
 }
