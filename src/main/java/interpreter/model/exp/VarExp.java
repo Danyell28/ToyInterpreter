@@ -19,7 +19,7 @@ public record VarExp(String id) implements IExp{
     @Override
     public IType typecheck(IDictionary<String, IType> typeEnv) throws MyException{
         if( ! typeEnv.isDefined(id) )
-            throw new ExpressionException("variable " + id + " is not declared");
+            throw new ExpressionException("variable " + id + " is not defined");
         return typeEnv.lookup(id);
     }
 
