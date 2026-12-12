@@ -5,6 +5,7 @@ import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.type.IType;
+import interpreter.model.type.IntType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 
@@ -29,7 +30,15 @@ public record ArithExp(ArithOp op, IExp left, IExp right) implements IExp {
 
     @Override
     public IType typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        IType t1 = left.typecheck(typeEnv);
+        IType t2 = right.typecheck(typeEnv);
+
+        if( !t1.equals(new IntType()) )
+            throw new ExpressionException("first operand is not an integer");
+        if( !t2.equals(new IntType()) )
+            throw new ExpressionException("second operand is not an integer");
+
+        return new IntType();
     }
 
     @Override
