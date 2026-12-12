@@ -2,13 +2,18 @@ package interpreter.model.stmt.heapStatements;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.stmt.NopStmt;
 import interpreter.model.stmt.VarDeclStmt;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
+import interpreter.model.type.StringType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.RefValue;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,10 +23,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WriteHeapStatementTest {
     private PrgState state;
+    private IDictionary<String, IType> typeEnv;
 
     @BeforeEach
     void setUp() {
         state = PrgState.of(new NopStmt());
+        typeEnv = new MyDictionary<>();
     }
 
     @Test
@@ -66,5 +73,25 @@ class WriteHeapStatementTest {
         RefValue after = (RefValue) state.getSymTable().lookup("x");
         assertEquals(before, after);                                   // x still points to the same cell
         assertEquals(newValue, state.getHeap().get(after.address()));  // the cell now holds the new value
+    }
+
+    @Test
+    void typecheckVariableNotDeclaredException(){
+        var ex = assertThrows(TypeCheckException.class, () -> new WriteHeapStatement("v", new ValueExp(new IntValue(5))).typecheck(typeEnv));
+        assertEquals("writeHeap : variable v is not declared", ex.getMessage());
+    }
+
+    @Test
+    void typecheckTypeMismatchException(){
+        typeEnv.put("v", new RefType(new StringType()));
+        var ex = assertThrows(TypeCheckException.class, () -> new WriteHeapStatement("v", new ValueExp(new IntValue(5))).typecheck(typeEnv));
+        assertEquals("writeHeap : the variable has type Ref(string) , the expression has type int", ex.getMessage());
+    }
+
+    @Test
+    void typecheckBuildsSuccessfully() throws MyException {
+        typeEnv.put("v", new RefType(new IntType()));
+        var newTypeEnv = new WriteHeapStatement("v", new ValueExp(new IntValue(5))).typecheck(typeEnv);
+        assertEquals(newTypeEnv, typeEnv);
     }
 }
