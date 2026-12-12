@@ -6,6 +6,9 @@ import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
+import interpreter.model.type.BoolType;
+import interpreter.model.type.IType;
+import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
@@ -18,22 +21,24 @@ import static org.junit.jupiter.api.Assertions.*;
 class RelationalExpTest {
     private IDictionary<String, IValue> symTable;
     private IHeap heap;
+    private IDictionary<String, IType> typeEnv;
 
     @BeforeEach
     void setUp() {
         symTable = new MyDictionary<>();
         heap = new MyHeap();
+        typeEnv = new MyDictionary<>();
     }
 
     @Test
-    void firstOperandNotIntegerException(){
+    void evalFirstOperandNotIntegerException(){
         IExp e = new RelationalExp(RelOp.EQ, new ValueExp(new StringValue("x")), new ValueExp(new IntValue(5)));
         var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable, heap));
         assertEquals("first operand is not an integer", ex.getMessage());
     }
 
     @Test
-    void secondOperandNotIntegerException(){
+    void evalSecondOperandNotIntegerException(){
         IExp e = new RelationalExp(RelOp.EQ, new ValueExp(new IntValue(5)), new ValueExp(new StringValue("x")));
         var ex = assertThrows(ExpressionException.class, () -> e.eval(symTable, heap));
         assertEquals("second operand is not an integer", ex.getMessage());
@@ -100,6 +105,24 @@ class RelationalExpTest {
 
         IExp e3 = new RelationalExp(RelOp.GE, new ValueExp(new IntValue(6)), new ValueExp(new IntValue(7)));
         assertEquals(new BoolValue(false), e3.eval(symTable, heap));
+    }
+
+    @Test
+    void typecheckFirstOperandNotIntegerException(){
+        var ex = assertThrows(ExpressionException.class, () -> new RelationalExp(RelOp.LT, new ValueExp(new StringValue("abc")), new ValueExp(new IntValue(6))).typecheck(typeEnv));
+        assertEquals("first operand is not an integer", ex.getMessage());
+    }
+
+    @Test
+    void typecheckSecondOperandNotIntegerException(){
+        var ex = assertThrows(ExpressionException.class, () -> new RelationalExp(RelOp.LT, new ValueExp(new IntValue(6)), new ValueExp(new StringValue("abc")) ).typecheck(typeEnv));
+        assertEquals("second operand is not an integer", ex.getMessage());
+    }
+
+    @Test
+    void typecheckReturnsCorrectType() throws MyException {
+        IType t = new RelationalExp(RelOp.LT, new ValueExp(new IntValue(6)), new ValueExp(new IntValue(7))).typecheck(typeEnv);
+        assertEquals(new BoolType(), t);
     }
 
 }
