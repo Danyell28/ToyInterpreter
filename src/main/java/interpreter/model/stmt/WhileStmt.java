@@ -2,6 +2,7 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
@@ -27,7 +28,10 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt{
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        if ( !cond.typecheck(typeEnv).equals(new BoolType()))
+            throw new TypeCheckException("condition is not boolean");
+        body.typecheck(typeEnv.copy());
+        return typeEnv;
     }
 
     @Override
