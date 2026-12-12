@@ -2,6 +2,7 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.type.IType;
@@ -20,7 +21,10 @@ public record VarDeclStmt(String id, IType type) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        if ( typeEnv.isDefined(id) )
+            throw new TypeCheckException("variable " + id + " is already declared");
+        typeEnv.put(id, type);
+        return typeEnv;
     }
 
     @Override

@@ -3,11 +3,14 @@ package interpreter.model.stmt;
 import interpreter.exceptions.ADTException;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.type.BoolType;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.type.StringType;
 import interpreter.model.value.BoolValue;
@@ -20,10 +23,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class VarDeclStmtTest {
     private PrgState state;
+    IDictionary<String, IType> typeEnv;
 
     @BeforeEach
     void setUp() throws ADTException {
         state = PrgState.of(new NopStmt());
+        typeEnv = new MyDictionary<>();
     }
 
     @Test
@@ -48,5 +53,19 @@ class VarDeclStmtTest {
         IStmt statement3 = new VarDeclStmt("z", new StringType());
         statement3.execute(state);
         assertEquals(new StringValue(""), state.getSymTable().lookup("z"));
+    }
+
+    @Test
+    void typecheckVariableAlreadyDeclaredException(){
+        typeEnv.put("v", new IntType());
+        var ex = assertThrows(TypeCheckException.class, () -> new VarDeclStmt("v", new IntType()).typecheck(typeEnv));
+        assertEquals("variable v is already declared", ex.getMessage());
+    }
+
+    @Test
+    void typecheckReturnsTheModifiedTypeEnv() throws MyException {
+        var newTypeEnv = new VarDeclStmt("v", new IntType()).typecheck(typeEnv);
+        assertTrue(newTypeEnv.isDefined("v"));
+
     }
 }

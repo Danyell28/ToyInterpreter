@@ -18,7 +18,7 @@ public record CompStmt(IStmt first, IStmt second) implements IStmt{
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        return second.typecheck(first.typecheck(typeEnv));
     }
 
     @Override
