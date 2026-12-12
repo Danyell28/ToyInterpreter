@@ -2,6 +2,7 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
@@ -28,7 +29,16 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        if( !typeEnv.isDefined(id) )
+            throw new TypeCheckException("variable " + id + " is not declared");
+
+        IType t1 = typeEnv.lookup(id);
+        IType t2 = exp.typecheck(typeEnv);
+        if( !t1.equals(t2))
+            throw new TypeCheckException("assignment " + this + ": the variable has type "
+                    + t1 + " , the expression has type " + t2);
+
+        return typeEnv;
     }
 
     @Override
