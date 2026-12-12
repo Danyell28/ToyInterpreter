@@ -71,7 +71,7 @@ class IfStmtTest {
         new IfStmt(new ValueExp(new BoolValue(false)), new VarDeclStmt("a", new IntType()), new VarDeclStmt("b", new StringType())).typecheck(typeEnv);
         assertFalse(typeEnv.isDefined("b"));
     }
-    /*
+
     @Test
     void anErrorInABranchThatIsNeverExecutedIsFound() {
         IStmt program = new CompStmt(new VarDeclStmt("v", new IntType()),
@@ -83,5 +83,5 @@ class IfStmtTest {
                                 new ValueExp(new IntValue(1))))));
         assertThrows(TypeCheckException.class, () -> program.typecheck(typeEnv));
     }
-    */
+
 }

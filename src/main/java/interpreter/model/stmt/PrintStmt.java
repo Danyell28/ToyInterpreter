@@ -18,7 +18,8 @@ public record PrintStmt(IExp exp) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        exp.typecheck(typeEnv);
+        return typeEnv;
     }
 
     @Override
