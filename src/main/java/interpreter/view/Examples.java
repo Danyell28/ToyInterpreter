@@ -134,7 +134,7 @@ public class Examples {
                                                             new PrintStmt(new ReadHeapExp(new VarExp("a"))))))),
                                                                     new CompStmt(new PrintStmt(new VarExp("v")),
                                                                             new PrintStmt(new ReadHeapExp(new VarExp("a")))))))));
-
+    /*
     public static final IStmt EX12 =
             new CompStmt(new VarDeclStmt("a", new IntType()),
                     new CompStmt(new VarDeclStmt("b", new IntType()),
@@ -143,4 +143,37 @@ public class Examples {
                                             new CompStmt(new ForkStmt(new CompStmt(new AssignStmt("b", new ValueExp(new IntValue(2))),
                                                     new PrintStmt(new VarExp("b")))),
                                                     new PrintStmt(new VarExp("a")))))));
+
+     */
+
+    public static final IStmt EX12 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new AssignStmt("v", new ValueExp(new BoolValue(true))));
+
+    public static final IStmt EX13  =
+            new CompStmt(new VarDeclStmt("a", new RefType(new IntType())),
+                    new NewStmt("a", new ValueExp(new BoolValue(true))));
+
+    public static final IStmt EX14 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new WhileStmt(new VarExp("v"), new PrintStmt(new VarExp("v"))));
+
+    public static final IStmt EX15 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new PrintStmt(new ReadHeapExp(new VarExp("v"))));
+
+    public static final IStmt EX16 =
+            new CompStmt(new VarDeclStmt("c", new BoolType()),
+                    new CompStmt(new AssignStmt("c", new ValueExp(new BoolValue(true))),
+                            new CompStmt(new IfStmt(new VarExp("c"), new VarDeclStmt("x", new IntType()), new VarDeclStmt("x", new IntType())),
+                                    new PrintStmt(new VarExp("x")))));
+
+    public static final IStmt EX17 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new CompStmt(new ForkStmt(new VarDeclStmt("w", new IntType())),
+                            new PrintStmt(new VarExp("w"))));
+
+    public static final IStmt EX18 =
+            new CompStmt(new VarDeclStmt("v", new IntType()),
+                    new IfStmt(new RelationalExp(RelOp.LT, new VarExp("v"), new ValueExp(new IntValue(1))), new PrintStmt(new VarExp("v")), new PrintStmt(new ArithExp(ArithOp.ADD, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(1))))));
 }
