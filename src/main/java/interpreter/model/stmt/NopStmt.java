@@ -16,7 +16,7 @@ public record NopStmt() implements IStmt{
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        return typeEnv;
     }
 
     @Override

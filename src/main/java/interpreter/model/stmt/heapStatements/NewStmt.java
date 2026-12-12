@@ -2,11 +2,13 @@ package interpreter.model.stmt.heapStatements;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.type.IType;
+import interpreter.model.type.RefType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
@@ -32,7 +34,13 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        if( !typeEnv.isDefined(varName))
+            throw new TypeCheckException("new: variable " + varName + " is not declared");
+        IType varType = typeEnv.lookup(varName);
+        IType expType = exp.typecheck(typeEnv);
+        if( !varType.equals( new RefType(expType)))
+            throw new TypeCheckException("new: the variable has type " + varType + " , the expression has type " + expType);
+        return typeEnv;
     }
 
     @Override public String toString() {
