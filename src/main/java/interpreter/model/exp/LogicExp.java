@@ -4,6 +4,7 @@ import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
+import interpreter.model.type.BoolType;
 import interpreter.model.type.IType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
@@ -25,7 +26,15 @@ public record LogicExp(LogicOp op, IExp left, IExp right) implements IExp{
 
     @Override
     public IType typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        IType t1 = left.typecheck(typeEnv);
+        IType t2 = right.typecheck(typeEnv);
+
+        if( !t1.equals(new BoolType()))
+            throw new ExpressionException("first operand is not boolean");
+        if( !t2.equals(new BoolType()))
+            throw new ExpressionException("second operand is not boolean");
+
+        return new BoolType();
     }
 
     @Override
