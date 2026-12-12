@@ -23,7 +23,8 @@ public record ForkStmt(IStmt stmt) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        stmt.typecheck(typeEnv.copy());
+        return typeEnv;
     }
 
     @Override

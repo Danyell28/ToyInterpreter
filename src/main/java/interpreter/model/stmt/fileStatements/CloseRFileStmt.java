@@ -2,11 +2,13 @@ package interpreter.model.stmt.fileStatements;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.type.IType;
+import interpreter.model.type.StringType;
 import interpreter.model.value.StringValue;
 
 import java.io.IOException;
@@ -33,7 +35,9 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
 
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
-        return null;
+        if( !exp.typecheck(typeEnv).equals(new StringType()))
+            throw new TypeCheckException("the expression is not a string");
+        return typeEnv;
     }
 
     @Override

@@ -1,8 +1,11 @@
 package interpreter.model.stmt.fileStatements;
 
 import interpreter.exceptions.ADTException;
+import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
@@ -11,6 +14,7 @@ import interpreter.model.exp.VarExp;
 import interpreter.model.stmt.AssignStmt;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.stmt.NopStmt;
+import interpreter.model.type.IType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,10 +31,12 @@ class CloseRFileStmtTest {
     @TempDir
     Path dir; // a new empty folder for every test
     private PrgState state;
+    private IDictionary<String, IType> typeEnv;
 
     @BeforeEach
     void setUp() throws Exception {
         state = PrgState.of(new NopStmt());
+        typeEnv = new MyDictionary<>();
     }
 
     @Test
@@ -93,4 +99,17 @@ class CloseRFileStmtTest {
         assertFalse(state.getFileTable().isDefined(a));
         assertTrue(state.getFileTable().isDefined(b));
     }
+
+    @Test
+    void typecheckOnNonStringException(){
+        var ex = assertThrows(TypeCheckException.class , () -> new CloseRFileStmt(new ValueExp(new IntValue(5))).typecheck(typeEnv));
+        assertEquals("the expression is not a string",ex.getMessage());
+    }
+
+    @Test
+    void typecheckOnStringWorksCorrectly() throws MyException {
+        var newTypeEnv = new CloseRFileStmt(new ValueExp(new StringValue("abc"))).typecheck(typeEnv);
+        assertEquals(newTypeEnv, typeEnv);
+    }
+
 }
