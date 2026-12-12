@@ -3,8 +3,10 @@ package interpreter.model.stmt.fileStatements;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.type.IType;
 import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
@@ -36,6 +38,11 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
             throw new StatementException("readFile: could not read from " + fileName + ": " + e.getMessage());
         }
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        return null;
     }
 
     @Override

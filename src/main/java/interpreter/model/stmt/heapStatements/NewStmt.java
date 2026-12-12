@@ -3,8 +3,10 @@ package interpreter.model.stmt.heapStatements;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.type.IType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
@@ -26,6 +28,11 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
         int address = state.getHeap().allocate(value);
         symTable.put(varName, new RefValue(address, ref.locationType()));
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        return null;
     }
 
     @Override public String toString() {

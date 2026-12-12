@@ -4,6 +4,7 @@ import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
+import interpreter.model.type.IType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
@@ -16,6 +17,11 @@ public record ReadHeapExp(IExp exp) implements IExp{
         if ( ! heap.isDefined(ref.address()))
             throw new ExpressionException("readHeap: " + exp + " address is not in the heap");
         return heap.get(ref.address());
+    }
+
+    @Override
+    public IType typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        return null;
     }
 
     @Override

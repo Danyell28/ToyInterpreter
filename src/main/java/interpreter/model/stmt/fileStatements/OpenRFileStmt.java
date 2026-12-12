@@ -3,8 +3,10 @@ package interpreter.model.stmt.fileStatements;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.type.IType;
 import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
@@ -29,6 +31,11 @@ public record OpenRFileStmt(IExp exp) implements IStmt{
             throw new StatementException("openRFile: cannot open " + fileName + ": " + e.getMessage());
         }
         return Optional.empty();
+    }
+
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        return null;
     }
 
     @Override

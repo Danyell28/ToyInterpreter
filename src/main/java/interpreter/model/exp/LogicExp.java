@@ -4,6 +4,7 @@ import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
+import interpreter.model.type.IType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 
@@ -20,6 +21,11 @@ public record LogicExp(LogicOp op, IExp left, IExp right) implements IExp{
             case AND -> new BoolValue( b1 && b2 );
             case OR -> new BoolValue( b1 || b2 );
         };
+    }
+
+    @Override
+    public IType typecheck(IDictionary<String, IType> typeEnv) throws MyException {
+        return null;
     }
 
     @Override
