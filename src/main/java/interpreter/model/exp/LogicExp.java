@@ -2,6 +2,7 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.type.BoolType;
@@ -30,9 +31,9 @@ public record LogicExp(LogicOp op, IExp left, IExp right) implements IExp{
         IType t2 = right.typecheck(typeEnv);
 
         if( !t1.equals(new BoolType()))
-            throw new ExpressionException("first operand is not boolean");
+            throw new TypeCheckException("first operand is not boolean");
         if( !t2.equals(new BoolType()))
-            throw new ExpressionException("second operand is not boolean");
+            throw new TypeCheckException("second operand is not boolean");
 
         return new BoolType();
     }

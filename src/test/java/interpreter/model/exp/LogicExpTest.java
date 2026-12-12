@@ -2,6 +2,7 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
@@ -74,13 +75,13 @@ class LogicExpTest {
 
     @Test
     void typecheckLeftOperandNotBoolException(){
-        var ex = assertThrows(ExpressionException.class, () -> new LogicExp(LogicOp.AND, new ValueExp(new IntValue(6)), new ValueExp(new BoolValue(true))).typecheck(typeEnv) );
+        var ex = assertThrows(TypeCheckException.class, () -> new LogicExp(LogicOp.AND, new ValueExp(new IntValue(6)), new ValueExp(new BoolValue(true))).typecheck(typeEnv) );
         assertEquals("first operand is not boolean", ex.getMessage());
     }
 
     @Test
     void typecheckRightOperandNotBoolException(){
-        var ex = assertThrows(ExpressionException.class, () -> new LogicExp(LogicOp.AND, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(6))).typecheck(typeEnv));
+        var ex = assertThrows(TypeCheckException.class, () -> new LogicExp(LogicOp.AND, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(6))).typecheck(typeEnv));
         assertEquals("second operand is not boolean", ex.getMessage());
     }
 

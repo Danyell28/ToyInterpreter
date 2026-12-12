@@ -2,6 +2,7 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
@@ -109,13 +110,13 @@ class RelationalExpTest {
 
     @Test
     void typecheckFirstOperandNotIntegerException(){
-        var ex = assertThrows(ExpressionException.class, () -> new RelationalExp(RelOp.LT, new ValueExp(new StringValue("abc")), new ValueExp(new IntValue(6))).typecheck(typeEnv));
+        var ex = assertThrows(TypeCheckException.class, () -> new RelationalExp(RelOp.LT, new ValueExp(new StringValue("abc")), new ValueExp(new IntValue(6))).typecheck(typeEnv));
         assertEquals("first operand is not an integer", ex.getMessage());
     }
 
     @Test
     void typecheckSecondOperandNotIntegerException(){
-        var ex = assertThrows(ExpressionException.class, () -> new RelationalExp(RelOp.LT, new ValueExp(new IntValue(6)), new ValueExp(new StringValue("abc")) ).typecheck(typeEnv));
+        var ex = assertThrows(TypeCheckException.class, () -> new RelationalExp(RelOp.LT, new ValueExp(new IntValue(6)), new ValueExp(new StringValue("abc")) ).typecheck(typeEnv));
         assertEquals("second operand is not an integer", ex.getMessage());
     }
 

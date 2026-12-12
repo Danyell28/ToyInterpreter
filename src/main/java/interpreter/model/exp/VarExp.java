@@ -2,6 +2,7 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.type.IType;
@@ -19,7 +20,7 @@ public record VarExp(String id) implements IExp{
     @Override
     public IType typecheck(IDictionary<String, IType> typeEnv) throws MyException{
         if( ! typeEnv.isDefined(id) )
-            throw new ExpressionException("variable " + id + " is not defined");
+            throw new TypeCheckException("variable " + id + " is not defined");
         return typeEnv.lookup(id);
     }
 

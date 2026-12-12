@@ -2,6 +2,7 @@ package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyDictionary;
@@ -41,7 +42,7 @@ class VarExpTest {
 
     @Test
     void typecheckChecksUndefinedVariable(){
-        var ex = assertThrows(ExpressionException.class, () -> new VarExp("v").typecheck(new MyDictionary<>()));
+        var ex = assertThrows(TypeCheckException.class, () -> new VarExp("v").typecheck(new MyDictionary<>()));
         assertEquals("variable v is not defined", ex.getMessage());
     }
 
