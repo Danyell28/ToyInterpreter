@@ -29,7 +29,7 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt{
     @Override
     public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) throws MyException {
         if ( !cond.typecheck(typeEnv).equals(new BoolType()))
-            throw new TypeCheckException("condition is not boolean");
+            throw new TypeCheckException("condition is not a boolean");
         body.typecheck(typeEnv.copy());
         return typeEnv;
     }
