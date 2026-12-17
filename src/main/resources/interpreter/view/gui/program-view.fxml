@@ -64,6 +64,6 @@
         <HBox alignment="CENTER_RIGHT">
             <Button fx:id="runButton" text="Run one step" defaultButton="true"
                     onAction="#handleRunOneStep"/>
-        /HBox>
+        </HBox>
     </bottom>
 </BorderPane>
