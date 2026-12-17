@@ -176,4 +176,12 @@ public class Examples {
     public static final IStmt EX18 =
             new CompStmt(new VarDeclStmt("v", new IntType()),
                     new IfStmt(new RelationalExp(RelOp.LT, new VarExp("v"), new ValueExp(new IntValue(1))), new PrintStmt(new VarExp("v")), new PrintStmt(new ArithExp(ArithOp.ADD, new ValueExp(new BoolValue(true)), new ValueExp(new IntValue(1))))));
+
+    public static List<IStmt> all(){
+        return List.of(Examples.EX1, Examples.EX2, Examples.EX3,
+                Examples.EX4, Examples.EX5, Examples.EX6,Examples.EX7,Examples.EX8,
+                Examples.EX9, Examples.EX10, Examples.EX11, Examples.EX12,
+                Examples.EX13, Examples.EX14, Examples.EX15, Examples.EX16,
+                Examples.EX17, Examples.EX18);
+    }
 }
